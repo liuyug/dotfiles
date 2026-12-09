@@ -61,6 +61,8 @@ if x%1 == xlink (
 ) else if x%1 == xcopilot (
     rem disable Windows Copilot
     reg add "HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot" /v "TurnOffWindowsCopilot" /t REG_DWORD /d 1 /f
+) else if x%1 == xcopy (
+    xcopy /y /f *.cmd %HOMEPATH%\Scripts
 ) else (
 echo info    : System info
 echo link    : 做目录链接
@@ -72,6 +74,7 @@ echo web     : 起始菜单禁用web搜索
 echo nvim    : 右键用 nvim-qt 打开
 echo md      : 新建 MD 文档
 echo copilot : 禁用 Windows Copliot
+echo copy    : 拷贝当前 cmd 文件到 %HOMEPATH%\Scripts
 echo tip:
 echo cmd: ctrl+home       delete to line begin
 echo cmd: ctrl+end        delete to line end

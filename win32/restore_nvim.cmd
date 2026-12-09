@@ -1,1 +1,1 @@
-xcopy ..\nvim %localappdata%\nvim\ /s /y
+xcopy /y /f /s ..\nvim %localappdata%\nvim\
