@@ -9,7 +9,7 @@ rem set upgrade=-e
 set upgrade=
  
 set Microsoft.Microsoft3DViewer=9NBLGGH42THS
-set "apps=BurntSushi.ripgrep.MSVC Neovim.Neovim equalsraf.neovim-qt %Microsoft.Microsoft3DViewer% UniversalCtags.Ctags"
+set "apps=BurntSushi.ripgrep.MSVC Neovim.Neovim equalsraf.neovim-qt %Microsoft.Microsoft3DViewer% UniversalCtags.Ctags RandyRants.SharpKeys"
 
 
 for %%a in (%apps%) do (
