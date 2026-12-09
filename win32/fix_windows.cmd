@@ -54,18 +54,30 @@ if x%1 == xlink (
     reg add "HKEY_CLASSES_ROOT\*\shell\Open with Nvim-Qt"  /v "icon" /t REG_SZ  /d "\"C:\Program Files\neovim-qt 0.2.19\bin\nvim-qt.exe\"" /f
     reg add "HKEY_CLASSES_ROOT\*\shell\Open with Nvim-Qt\command" /ve /t REG_SZ /d "\"C:\Program Files\neovim-qt 0.2.19\bin\nvim-qt.exe\" \"%1\"" /f
 
+) else if x%1 == xmd (
+    echo 新建MD文档
+    reg add "HKCR\.md" /ve /d "MarkdownFile" /f
+    reg add "HKCR\.md\ShellNew" /v "NullFile" /t REG_SZ /d "" /f
+) else if x%1 == xcopilot (
+    rem disable Windows Copilot
+    reg add "HKCU\Software\Policies\Microsoft\Windows\WindowsCopilot" /v "TurnOffWindowsCopilot" /t REG_DWORD /d 1 /f
 ) else (
-echo info   : System info
-echo link   : 做目录链接
-echo ssh    : 修复ssh key权限
-echo mas    : 激活
-echo menu   : 右键显示更多选项
-echo smb    : 匿名访问samba
-echo web    : 起始菜单禁用web搜索
-echo nvim   : 右键用 nvim-qt 打开
+echo info    : System info
+echo link    : 做目录链接
+echo ssh     : 修复ssh key权限
+echo mas     : 激活
+echo menu    : 右键显示更多选项
+echo smb     : 匿名访问samba
+echo web     : 起始菜单禁用web搜索
+echo nvim    : 右键用 nvim-qt 打开
+echo md      : 新建 MD 文档
+echo copilot : 禁用 Windows Copliot
 echo tip:
-echo cmd: ctrl+home  delete to line begin
-echo cmd: ctrl+end   delete to line end
+echo cmd: ctrl+home       delete to line begin
+echo cmd: ctrl+end        delete to line end
+echo cmd: alt+shift+"+"   split current cmd windows
+echo cmd: alt+shift+"-"   split current cmd windows
+echo press copliot key will raise win+shift+f23, so remap f23 to prtscn to press win+shift+prtscn
 )
 
 endlocal
